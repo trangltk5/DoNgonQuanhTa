@@ -4,40 +4,57 @@
 
 @layer base {
   body {
-    background-color: #fffbf5;
-    color: #241914;
+    background-color: #f6f4ef;
+    color: #18181b;
     transition: background-color 0.3s ease, color 0.3s ease;
     overflow-x: hidden;
   }
 
   html.dark body {
-    background-color: #130f1c;
-    color: #f9f3eb;
+    background-color: #101214;
+    color: #f4f4f5;
   }
 }
 
 .cafe-pattern {
-  background-image: radial-gradient(rgba(234, 88, 12, 0.09) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(217, 78, 40, 0.08) 1.2px, transparent 1.2px);
   background-size: 24px 24px;
 }
 
 html.dark .cafe-pattern {
-  background-image: radial-gradient(rgba(251, 146, 60, 0.1) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(245, 158, 11, 0.085) 1.2px, transparent 1.2px);
   background-size: 24px 24px;
 }
 
 .cafe-card {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(251, 146, 60, 0.18);
-  box-shadow: 0 12px 32px -14px rgba(154, 52, 18, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(24, 24, 27, 0.09);
+  box-shadow: 0 12px 32px -14px rgba(24, 24, 27, 0.14);
 }
 
 html.dark .cafe-card {
-  background: rgba(28, 22, 40, 0.86);
-  border: 1px solid rgba(251, 146, 60, 0.18);
-  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+  background: rgba(24, 27, 31, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(85vh) rotate(540deg) scale(0.75);
+    opacity: 0;
+  }
+}
+
+.animate-confetti {
+  animation-name: confettiFall;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation-fill-mode: forwards;
 }
 
 /* Custom scrollbar */
@@ -45,9 +62,9 @@ html.dark .cafe-card {
   width: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(249, 115, 22, 0.32);
+  background: rgba(217, 78, 40, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(249, 115, 22, 0.55);
+  background: rgba(217, 78, 40, 0.6);
 }

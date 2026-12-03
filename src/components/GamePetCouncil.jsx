@@ -4,7 +4,15 @@ import { playCelebrate, playPop } from '../utils/sound';
 import { CatMascot, DogMascot, DuckMascot } from './Mascots';
 import { ResultCard } from './ResultCard';
 
-export function GamePetCouncil({ dishes, muted, favorites, onToggleFavorite, onRevealDish }) {
+export function GamePetCouncil({
+  dishes,
+  muted,
+  favorites,
+  onToggleFavorite,
+  onSkipToday,
+  cityId,
+  onRevealDish,
+}) {
   const [stage, setStage] = useState('idle'); // idle | debating | decided
   const [bubbles, setBubbles] = useState({
     cat: 'Hôm nay bụng réo chưa? Gọi hội đồng ngay đi!',
@@ -55,24 +63,24 @@ export function GamePetCouncil({ dishes, muted, favorites, onToggleFavorite, onR
   return (
     <div className="space-y-6">
       {/* Mascots Debate Stage */}
-      <div className="relative overflow-hidden rounded-3xl border border-orange-200/80 bg-gradient-to-b from-amber-50/90 via-orange-50/40 to-white p-6 dark:border-white/10 dark:from-[#211830] dark:via-[#1a1326] dark:to-[#171122]">
+      <div className="relative overflow-hidden rounded-3xl border border-stone-200 bg-gradient-to-b from-stone-100/80 via-stone-50 to-white p-6 dark:border-white/10 dark:from-[#1b1e23] dark:via-[#15181c] dark:to-[#121417]">
         <div className="grid gap-6 md:grid-cols-3">
           {/* Mèo Béo */}
           <div className="flex flex-col items-center text-center">
-            <div className="mb-3 min-h-[64px] w-full rounded-2xl border border-rose-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-700 shadow-sm dark:border-rose-400/20 dark:bg-slate-800 dark:text-slate-100">
+            <div className="mb-3 min-h-[64px] w-full rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs font-medium text-zinc-700 shadow-sm dark:border-white/10 dark:bg-slate-800 dark:text-zinc-100">
               {bubbles.cat}
             </div>
             <div className={stage === 'debating' ? 'animate-bounce-gentle' : ''}>
               <CatMascot mood={stage === 'decided' ? 'excited' : 'idle'} className="h-24 w-24" />
             </div>
-            <span className="mt-1 rounded-full bg-rose-100 px-3 py-0.5 text-xs font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">
+            <span className="mt-1 rounded-full bg-orange-100 px-3 py-0.5 text-xs font-bold text-[#9a3412] dark:bg-orange-500/20 dark:text-orange-300">
               🐱 Mèo Béo · Team Đậm Đà
             </span>
           </div>
 
           {/* Cún Bơ */}
           <div className="flex flex-col items-center text-center">
-            <div className="mb-3 min-h-[64px] w-full rounded-2xl border border-emerald-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-700 shadow-sm dark:border-emerald-400/20 dark:bg-slate-800 dark:text-slate-100">
+            <div className="mb-3 min-h-[64px] w-full rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs font-medium text-zinc-700 shadow-sm dark:border-white/10 dark:bg-slate-800 dark:text-zinc-100">
               {bubbles.dog}
             </div>
             <div
@@ -81,14 +89,14 @@ export function GamePetCouncil({ dishes, muted, favorites, onToggleFavorite, onR
             >
               <DogMascot mood={stage === 'decided' ? 'excited' : 'idle'} className="h-24 w-24" />
             </div>
-            <span className="mt-1 rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+            <span className="mt-1 rounded-full bg-teal-100 px-3 py-0.5 text-xs font-bold text-teal-800 dark:bg-teal-500/20 dark:text-teal-300">
               🐶 Cún Bơ · Team Chất Lượng
             </span>
           </div>
 
           {/* Vịt Trà Sữa */}
           <div className="flex flex-col items-center text-center">
-            <div className="mb-3 min-h-[64px] w-full rounded-2xl border border-amber-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-700 shadow-sm dark:border-amber-400/20 dark:bg-slate-800 dark:text-slate-100">
+            <div className="mb-3 min-h-[64px] w-full rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs font-medium text-zinc-700 shadow-sm dark:border-white/10 dark:bg-slate-800 dark:text-zinc-100">
               {bubbles.duck}
             </div>
             <div
@@ -97,7 +105,7 @@ export function GamePetCouncil({ dishes, muted, favorites, onToggleFavorite, onR
             >
               <DuckMascot mood={stage === 'decided' ? 'excited' : 'idle'} className="h-24 w-24" />
             </div>
-            <span className="mt-1 rounded-full bg-amber-100 px-3 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+            <span className="mt-1 rounded-full bg-amber-100 px-3 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
               🦆 Vịt Trà Sữa · Team Vui Vẻ
             </span>
           </div>
@@ -108,7 +116,7 @@ export function GamePetCouncil({ dishes, muted, favorites, onToggleFavorite, onR
             type="button"
             disabled={dishes.length === 0 || stage === 'debating'}
             onClick={runCouncil}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 via-rose-500 to-pink-500 px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-500/25 transition hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d94e28] to-teal-700 px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60 dark:from-amber-400 dark:to-teal-500 dark:text-zinc-950"
           >
             <MessageCircleHeart className="h-5 w-5" />
             {stage === 'debating'
@@ -127,6 +135,12 @@ export function GamePetCouncil({ dishes, muted, favorites, onToggleFavorite, onR
           cosmicMessage="Cả 3 bé Mèo Béo, Cún Bơ và Vịt Trà Sữa đã bỏ phiếu 3/3 cho món này!"
           isFavorite={favorites.includes(winner.id)}
           onToggleFavorite={onToggleFavorite}
+          onSkipToday={(id) => {
+            onSkipToday(id);
+            setWinner(null);
+            setStage('idle');
+          }}
+          cityId={cityId}
           onRetry={runCouncil}
           retryLabel="Nhờ hội đồng chọn lại"
         />
