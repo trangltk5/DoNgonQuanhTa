@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #fffbf5;
+    color: #241914;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: #130f1c;
+    color: #f9f3eb;
+  }
+}
+
+.cafe-pattern {
+  background-image: radial-gradient(rgba(234, 88, 12, 0.09) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+html.dark .cafe-pattern {
+  background-image: radial-gradient(rgba(251, 146, 60, 0.1) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.cafe-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(251, 146, 60, 0.18);
+  box-shadow: 0 12px 32px -14px rgba(154, 52, 18, 0.14);
+}
+
+html.dark .cafe-card {
+  background: rgba(28, 22, 40, 0.86);
+  border: 1px solid rgba(251, 146, 60, 0.18);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(249, 115, 22, 0.32);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.55);
+}
